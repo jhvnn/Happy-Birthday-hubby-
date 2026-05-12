@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    overflow-x:hidden;
+    background:linear-gradient(135deg,#140014,#320032);
+    font-family:'Poppins',sans-serif;
+    color:white;
+    text-align:center;
+    scroll-behavior:smooth;
+}
+
+/* Fade animation */
+.fade{
+    opacity:0;
+    transform:translateY(20px);
+    transition:all 0.8s ease;
+}
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* Emoji rain */
+.emoji{
+    position:fixed;
+    top:-50px;
+    font-size:20px;
+    animation:fall linear infinite;
+    opacity:0.5;
+    z-index:0;
+}
+@keyframes fall{
+    to{transform:translateY(110vh);}
+}
+
+/* Containers */
+.container{
+    position:relative;
+    z-index:2;
+    padding:50px 20px;
+}
+
+/* INTRO */
+#intro{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Buttons */
+button{
+    padding:12px 28px;
+    font-size:20px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    background:linear-gradient(45deg,#ff4da6,#ff99cc);
+    color:white;
+    font-family:'Great Vibes',cursive;
+    box-shadow:0 0 20px #ff66b2;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+.option{margin:10px;background:#ff3399;}
+.hidden{display:none;}
+
+/* Wrong answer */
+.wrong-message{
+    font-size:28px;
+    font-weight:bold;
+    color:#ff4d4d;
+    animation:fadeInOut 2s ease;
+}
+@keyframes fadeInOut{
+    0%{opacity:0;}
+    20%{opacity:1;}
+    80%{opacity:1;}
+    100%{opacity:0;}
+}
+
+/* Good boy transition */
+.good-boy{
+    font-size:30px;
+    font-family:'Great Vibes',cursive;
+    animation:goodFade 1s ease forwards;
+}
+
+@keyframes goodFade{
+    0%{opacity:0; transform:scale(0.8);}
+    100%{opacity:1; transform:scale(1);}
+}
+
+/* Birthday text */
+.birthday{
+    font-family:'Great Vibes',cursive;
+    font-size:42px;
+    animation:glow 2s infinite;
+}
+@keyframes glow{
+    0%{text-shadow:0 0 10px #ff66cc;}
+    50%{text-shadow:0 0 30px #ff99ff;}
+    100%{text-shadow:0 0 10px #ff66cc;}
+}
+
+/* Love lines */
+.love-line{
+    font-family:'Great Vibes',cursive;
+    font-size:26px;
+    margin:15px 0;
+    opacity:0;
+    transition:opacity 1s ease;
+}
+
+/* Photos */
+.photo-section img{
+    width:85%;
+    max-width:350px;
+    border-radius:20px;
+    margin-top:30px;
+    box-shadow:0 0 20px #ff66cc;
+}
+
+.caption{
+    font-family:'Great Vibes',cursive;
+    font-size:22px;
+}
+
+.bottom-love{
+    font-family:'Great Vibes',cursive;
+    font-size:28px;
+    margin:40px 20px;
+    animation:pulse 2s infinite;
+}
+
+/* Profile row */
+.profile-row{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin-top:30px;
+    flex-wrap:nowrap;
+}
+
+.profile-row button{
+    padding:6px 16px;
+    font-size:14px;
+    border-radius:20px;
+    animation:none;
+    box-shadow:0 0 10px #ff66b2;
+    font-family:'Poppins',sans-serif;
+}
+
+.profile-row span{
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="your-music.mp3" loop></audio>
+
+<div class="container fade show" id="intro">
+    <button onclick="start()">See Inside 💌</button>
+</div>
+
+<div class="container fade hidden" id="quiz">
+    <div id="questionBox"></div>
+</div>
+
+<div class="container fade hidden" id="finalSection">
+    <div class="birthday">Happy BIRTHDAY my husband 🙈😘😘🧿</div>
+
+    <div id="loveText">
+        <div class="love-line">I never loved anyone but you 🫵😘</div>
+        <div class="love-line">Never believed someone but you 🫵🥹</div>
+        <div class="love-line">Not gonna love someone else than you 🫵🧿</div>
+        <div class="love-line">Wish you very best HAPPY BIRTHDAY my loveee 😍🧿</div>
+    </div>
+
+    <button id="scrollBtn" class="hidden" onclick="scrollToPhotos()">Scroll Down 🫣</button>
+</div>
+
+<div class="container hidden photo-section" id="photos">
+
+    <img src="1.jpg"><div class="caption">never let this bond break 🥹😘</div>
+    <img src="2.jpg"><div class="caption">remember this moment 🫣❓</div>
+    <img src="3.jpg"><div class="caption">a shoulder only for me 😍</div>
+    <img src="4.jpg"><div class="caption">still falling for you 🫵🫠</div>
+    <img src="5.jpg"><div class="caption">you're my everything 💕🤩</div>
+    <img src="6.jpg"><div class="caption">hold me until my last breath 💋💋</div>
+    <img src="7.jpg"><div class="caption">I love you madly 🥰☺️</div>
+    <img src="8.jpg"><div class="caption">you're my home 🫂💘</div>
+    <img src="9.jpg"><div class="caption">always with you 💝</div>
+    <img src="10.jpg"><div class="caption">my favourite person on the entire universe 🙈🤗😘</div>
+
+    <div class="bottom-love">
+        Love you soo much my loveeee 🫵🥹 <br>
+        Wish you the best happy birthday 🥳🎂
+    </div>
+
+    <div class="profile-row">
+        <button onclick="window.location.href='https://www.instagram.com/shyam_p_ramesh?igsh=dzdzeWthZ2U1c2Ry'">SHYAM</button>
+        <span>💘</span>
+        <button onclick="window.location.href='https://www.instagram.com/lakshmi_k_s_80?igsh=MWtycnhlazdzamZubg=='">LAKSHMI</button>
+    </div>
+
+</div>
+
+<script>
+
+const emojis=["💖","💌","😍","🧿","😘","💕"];
+for(let i=0;i<40;i++){
+    let span=document.createElement("span");
+    span.classList.add("emoji");
+    span.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    span.style.left=Math.random()*100+"vw";
+    span.style.animationDuration=(5+Math.random()*6)+"s";
+    document.body.appendChild(span);
+}
+
+let step=0;
+
+function start(){
+    document.getElementById("bgMusic").play();
+    transition("intro","quiz");
+
+    setTimeout(()=>{
+        document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+    },900);
+
+    loadQuestion();
+}
+
+function transition(hideId,showId){
+    const hide=document.getElementById(hideId);
+    const show=document.getElementById(showId);
+
+    hide.classList.remove("show");
+    setTimeout(()=>{
+        hide.classList.add("hidden");
+        show.classList.remove("hidden");
+        setTimeout(()=>show.classList.add("show"),100);
+    },800);
+}
+
+function loadQuestion(){
+    const box=document.getElementById("questionBox");
+    box.innerHTML="";
+
+    let questionText, correctAnswer;
+
+    if(step===0){
+        questionText="When did I accept your proposal 🫣?";
+        correctAnswer="10th October 2023";
+    }else if(step===1){
+        questionText="When was our engagement 🙈🧿?";
+        correctAnswer="14 September 2025";
+    }else{
+        transition("quiz","finalSection");
+        revealLoveText();
+        return;
+    }
+
+    const q=document.createElement("h2");
+    q.innerText=questionText;
+    box.appendChild(q);
+
+    ["10th October 2023","Never","14 September 2025"].forEach(text=>{
+        const btn=document.createElement("button");
+        btn.classList.add("option");
+        btn.innerText=text;
+
+        btn.onclick=function(){
+            if(text===correctAnswer){
+                box.innerHTML="<div class='good-boy'>Good boy 💋💌</div>";
+                setTimeout(()=>{step++;loadQuestion();},1200);
+            }else{
+                showWrong();
+            }
+        };
+        box.appendChild(btn);
+    });
+}
+
+function showWrong(){
+    const box=document.getElementById("questionBox");
+    box.innerHTML="<div class='wrong-message'>How dare you 😡 try again 😒</div>";
+    setTimeout(()=>{loadQuestion();},2000);
+}
+
+function revealLoveText(){
+    const lines=document.querySelectorAll(".love-line");
+    let i=0;
+    function reveal(){
+        if(i<lines.length){
+            lines[i].style.opacity=1;
+            i++;
+            setTimeout(reveal,1500);
+        }else{
+            document.getElementById("scrollBtn").classList.remove("hidden");
+        }
+    }
+    reveal();
+}
+
+function scrollToPhotos(){
+    document.getElementById("photos").classList.remove("hidden");
+    document.getElementById("photos").scrollIntoView({behavior:"smooth"});
+}
+
+</script>
+
+</body>
+</html>
